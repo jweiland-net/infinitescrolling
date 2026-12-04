@@ -1,0 +1,7 @@
+parameters:
+  level: 9
+  paths:
+    - ../../Classes
+    - ../../Configuration
+    - ../../Tests
+  tmpDir: ../../.Build/.cache/phpstan

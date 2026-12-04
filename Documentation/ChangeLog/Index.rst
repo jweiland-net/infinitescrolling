@@ -11,8 +11,12 @@ Version 5.1.0
 
 *   FEATURE: Enable or disable each IAS extension via Site Settings
 *   FEATURE: Add IAS "none left" extension, disabled by default
-*   FEATURE: Dispatch JavaScript event `infinitescrolling:initialized` to
-    register further IAS extensions
+*   FEATURE: Add PSR-14 event `ModifyIasExtensionsEvent` to add, remove,
+    replace and reorder IAS extensions without overriding the event listener
+*   TASK: Register IAS extensions generically in JavaScript, in the order
+    defined in PHP
+*   TASK: Split the event listener into dedicated, unit tested services
+*   TASK: Add unit tests and PHPStan level 9 to CI
 *   BUGFIX: Use the defaults of the Site Settings definitions in the
     frontend
 *   BUGFIX: Remove Content Security Policy mutation already defined by core

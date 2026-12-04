@@ -220,21 +220,88 @@ the JavaScript files of enabled extensions are loaded in the frontend.
     HTML of the message shown by the "none left" extension. Use {text} to
     insert the translated text.
 
-..  _configuration-javascript-event:
+..  _configuration-modify-ias-extensions:
 
-Add your own IAS extensions
-===========================
+Add, remove or reorder IAS extensions
+=====================================
 
-After Infinite AJAX Scroll has been initialized, the JavaScript event
-`infinitescrolling:initialized` is dispatched on `document`. Its `detail`
-contains the IAS instance (`ias`) and the configuration (`config`). Use it to
-register further IAS extensions or callbacks in your own JavaScript, which has
-to be loaded before the DOM is ready:
+Before the JavaScript files are included, the PSR-14 event
+:php:`JWeiland\Infinitescrolling\Event\ModifyIasExtensionsEvent` is dispatched.
+It provides the ordered collection of all enabled IAS extensions, the current
+site and the request. The order of the collection defines the order in which
+the JavaScript files are included and the extensions are registered at IAS.
+
+Use it to add your own IAS extension, or any other one shipped by Infinite AJAX
+Scroll, without overriding the event listener of this extension.
+
+The collection :php:`JWeiland\Infinitescrolling\Ias\IasExtensionCollection`
+provides these methods:
+
+*   :php:`add(IasExtension $extension)` appends an extension
+*   :php:`insertBefore(IasExtension $extension, string $referenceIdentifier)`
+*   :php:`insertAfter(IasExtension $extension, string $referenceIdentifier)`
+*   :php:`replace(IasExtension $extension)` replaces an extension with the
+    same identifier, keeping its position, e.g. to change its options
+*   :php:`remove(string $identifier)`
+*   :php:`has(string $identifier)` and :php:`get(string $identifier)`
+
+The identifiers of the extensions shipped with this extension are `spinner`,
+`paging`, `trigger`, `history` and `noneLeft`. Extensions disabled in the Site
+Settings are not part of the collection, so check with :php:`has()` before
+referencing one of them.
+
+Example: Register your own IAS extension
+----------------------------------------
+
+An IAS extension is a global JavaScript class with a :js:`bind(ias)` method.
+Its constructor receives the options defined in PHP:
 
 ..  code-block:: javascript
+    :caption: EXT:my_sitepackage/Resources/Public/JavaScript/IasLightboxExtension.js
 
-    document.addEventListener('infinitescrolling:initialized', (event) => {
-      event.detail.ias.on('rendered', (items) => {
-        // e.g. re-initialize a lightbox for the newly loaded items
-      });
-    });
+    var IASLightboxExtension = function (options) {
+      this.bind = function (ias) {
+        ias.on('rendered', function (items) {
+          // e.g. initialize a lightbox for options.selector within the new items
+        });
+      };
+    };
+
+Register it with an event listener in your site package:
+
+..  code-block:: php
+    :caption: EXT:my_sitepackage/Classes/EventListener/AddIasLightboxExtensionListener.php
+
+    <?php
+
+    declare(strict_types=1);
+
+    namespace MyVendor\MySitepackage\EventListener;
+
+    use JWeiland\Infinitescrolling\Event\ModifyIasExtensionsEvent;
+    use JWeiland\Infinitescrolling\Ias\IasExtension;
+    use TYPO3\CMS\Core\Attribute\AsEventListener;
+
+    #[AsEventListener(identifier: 'my-sitepackage/add-ias-lightbox-extension')]
+    final readonly class AddIasLightboxExtensionListener
+    {
+        public function __invoke(ModifyIasExtensionsEvent $event): void
+        {
+            $extensions = $event->getExtensions();
+            $lightbox = new IasExtension(
+                'lightbox',
+                'EXT:my_sitepackage/Resources/Public/JavaScript/IasLightboxExtension.js',
+                'IASLightboxExtension',
+                ['selector' => 'a.lightbox'],
+            );
+
+            // Register the lightbox before the history extension, if enabled
+            if ($extensions->has('history')) {
+                $extensions->insertBefore($lightbox, 'history');
+            } else {
+                $extensions->add($lightbox);
+            }
+        }
+    }
+
+The JavaScript file is included automatically, so do not include it yourself.
