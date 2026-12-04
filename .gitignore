@@ -30,6 +30,7 @@ nbproject
 /var/
 .php_cs.cache
 .php-cs-fixer.cache
+.phplint.cache
 .sass-cache
 .session
 *.log

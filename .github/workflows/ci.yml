@@ -22,11 +22,11 @@ jobs:
       - name: 'Checkout'
         uses: actions/checkout@v6
 
-      - name: 'Lint PHP'
-        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s lint
-
       - name: 'Install testing system'
         run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s composerUpdate
+
+      - name: 'Lint PHP'
+        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s lint
 
       - name: 'Composer validate'
         run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s composerValidate

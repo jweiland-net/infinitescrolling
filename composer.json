@@ -24,11 +24,12 @@
 		"source": "https://github.com/jweiland-net/infinitescrolling"
 	},
 	"require": {
-		"php": "^8.2",
+		"php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
 		"typo3/cms-core": "^14.3"
 	},
 	"require-dev": {
 		"ergebnis/composer-normalize": "^2.44",
+		"overtrue/phplint": "^9.8",
 		"phpstan/phpstan": "^2.1",
 		"roave/security-advisories": "dev-latest",
 		"typo3/coding-standards": "^0.8",

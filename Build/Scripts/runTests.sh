@@ -38,7 +38,8 @@ cleanCacheFiles() {
     echo -n "Clean caches ... "
     rm -rf \
         .Build/.cache \
-        .php-cs-fixer.cache
+        .php-cs-fixer.cache \
+        .phplint.cache
     echo "done"
 }
 
@@ -142,7 +143,7 @@ Options:
             - composerUpdateRector: "composer update", for rector subdirectory
             - composerValidate: "composer validate"
             - functional: PHP functional tests
-            - lint: PHP linting
+            - lint: PHP linting with overtrue/phplint (requires -s composerUpdate first)
             - phpstan: PHPStan static analysis
             - phpstanBaseline: Generate PHPStan baseline
             - unit: PHP unit tests
@@ -204,7 +205,7 @@ Options:
 
     -p <8.2|8.3|8.4|8.5>
         Specifies the PHP minor version to be used
-            - 8.2: use PHP 8.2
+            - 8.2: use PHP 8.2 (default)
             - 8.3: use PHP 8.3
             - 8.4: use PHP 8.4
             - 8.5: use PHP 8.5
@@ -509,8 +510,8 @@ case ${TEST_SUITE} in
         esac
         ;;
     lint)
-        COMMAND="find . -name \\*.php ! -path "./.Build/\\*" -print0 | xargs -0 -n1 -P4 php -dxdebug.mode=off -l >/dev/null"
-        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-command-${SUFFIX} -e COMPOSER_CACHE_DIR=.Build/.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
+        COMMAND="php -dxdebug.mode=off .Build/bin/phplint lint --configuration=Build/phplint/.phplint.yml --no-interaction"
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name lint-${SUFFIX} -e COMPOSER_CACHE_DIR=.Build/.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
         SUITE_EXIT_CODE=$?
         ;;
     phpstan)
