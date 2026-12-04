@@ -23,6 +23,8 @@ Version 5.1.0
 *   BUGFIX: Use the defaults of the Site Settings definitions in the
     frontend
 *   BUGFIX: Remove Content Security Policy mutation already defined by core
+*   BUGFIX: Deny access to Resources/Private on Apache 2.4 without
+    mod_access_compat
 *   TASK: Move Site Settings labels to translatable labels.xlf files
 *   BUGFIX: Use XLIFF 1.2 for all language files again, as Crowdin parses
     ``.xlf`` files as XLIFF 1.2 only and extracted no strings from the 2.0
