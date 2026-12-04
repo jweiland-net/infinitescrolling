@@ -24,6 +24,10 @@ Version 5.1.0
     frontend
 *   BUGFIX: Remove Content Security Policy mutation already defined by core
 *   TASK: Move Site Settings labels to translatable labels.xlf files
+*   BUGFIX: Use XLIFF 1.2 for all language files again, as Crowdin parses
+    ``.xlf`` files as XLIFF 1.2 only and extracted no strings from the 2.0
+    files
+*   BUGFIX: Sync the Site Settings labels with Crowdin
 *   TASK: Run Rector in CI and test PHP 8.4 and 8.5
 *   BUGFIX: Require ssch/typo3-rector 3.18, the first version compatible
     with rector/rector 2.9
