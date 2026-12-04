@@ -18,6 +18,8 @@ Version 5.1.0
 *   BUGFIX: Remove Content Security Policy mutation already defined by core
 *   TASK: Move Site Settings labels to translatable labels.xlf files
 *   TASK: Run Rector in CI and test PHP 8.4 and 8.5
+*   BUGFIX: Require ssch/typo3-rector 3.18, the first version compatible
+    with rector/rector 2.9
 *   DOCS: Add upgrade instructions for the breaking changes of 5.0.0
 
 Version 5.0.1
