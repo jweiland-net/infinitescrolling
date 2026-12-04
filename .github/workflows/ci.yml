@@ -44,6 +44,8 @@ jobs:
       - name: 'CGL'
         run: Build/Scripts/runTests.sh -b docker -n -p ${{ matrix.php }} -s cgl
 
-      # Unit and functional tests are not executed yet, because this extension has no tests so far.
-      # Copy the corresponding steps, Build/phpunit/ and typo3/testing-framework from EXT:jobboard
-      # as soon as tests exist in Tests/Unit or Tests/Functional.
+      - name: 'PHPStan'
+        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s phpstan
+
+      - name: 'Unit tests'
+        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s unit

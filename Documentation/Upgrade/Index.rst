@@ -33,8 +33,8 @@ anymore. Instead:
 
 *   Enable or disable single IAS extensions in the Site Settings, see
     :ref:`configuration-ias-extensions`.
-*   Register further IAS extensions or callbacks with your own JavaScript, see
-    :ref:`configuration-javascript-event`.
+*   Add, remove or reorder IAS extensions with the PSR-14 event
+    `ModifyIasExtensionsEvent`, see :ref:`configuration-modify-ias-extensions`.
 
 The scroll container expects a selector
 ---------------------------------------
