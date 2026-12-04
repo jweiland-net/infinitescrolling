@@ -1,239 +1,164 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="de">
-    <file id="f1">
-        <unit id="label">
-            <segment state="final">
-                <source>Infinite Scrolling</source>
-                <target>Infinite Scrolling</target>
-            </segment>
-        </unit>
-        <unit id="categories.InfiniteScrolling">
-            <segment state="final">
-                <source>Infinite Scrolling</source>
-                <target>Infinite Scrolling</target>
-            </segment>
-        </unit>
-        <unit id="categories.InfiniteScrolling.extensions">
-            <segment state="final">
-                <source>IAS extensions</source>
-                <target>IAS-Erweiterungen</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.includeJQueryLibrary">
-            <segment state="final">
-                <source>Include jQuery</source>
-                <target>jQuery einbinden</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.includeJQueryLibrary">
-            <segment state="final">
-                <source>Enable this option to load the jQuery library if it is not already included.</source>
-                <target>Aktivieren, um die jQuery-Bibliothek zu laden, falls sie noch nicht eingebunden ist.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.scrollContainer">
-            <segment state="final">
-                <source>Scroll container selector</source>
-                <target>Selektor des Scroll-Containers</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.scrollContainer">
-            <segment state="final">
-                <source>Specify the element that holds the scrollbar, either "window" or a CSS selector. Example: div.scroll-area.</source>
-                <target>Element, das die Scrollleiste enthält: entweder "window" oder ein CSS-Selektor. Beispiel: div.scroll-area.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.container">
-            <segment state="final">
-                <source>Item container selector</source>
-                <target>Selektor des Listen-Containers</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.container">
-            <segment state="final">
-                <source>Define the selector for the container holding all paginated items, such as news or events. Example: div.news-list-container.</source>
-                <target>Selektor des Containers, der alle seitenweise ausgegebenen Einträge enthält, z. B. News oder Termine. Beispiel: div.news-list-container.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.item">
-            <segment state="final">
-                <source>Item selector</source>
-                <target>Selektor eines Eintrags</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.item">
-            <segment state="final">
-                <source>Specify the selector for a single item within the list container. Example: div.news-list-item.</source>
-                <target>Selektor eines einzelnen Eintrags innerhalb des Listen-Containers. Beispiel: div.news-list-item.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.pagination">
-            <segment state="final">
-                <source>Paginator selector</source>
-                <target>Selektor der Seitennavigation</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.pagination">
-            <segment state="final">
-                <source>Define the selector for the pagination element. This element will be hidden in the frontend. Example: div.news-list-browse.</source>
-                <target>Selektor der Seitennavigation. Dieses Element wird im Frontend ausgeblendet. Beispiel: div.news-list-browse.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.next">
-            <segment state="final">
-                <source>Next page link selector</source>
-                <target>Selektor des Links "Nächste Seite"</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.next">
-            <segment state="final">
-                <source>Specify the selector for the "Next" link within the paginator. Its href attribute is used to load and append the content of the next page. Example: div.browseLinksWrap a:eq(-2).</source>
-                <target>Selektor des Links "Weiter" in der Seitennavigation. Über dessen href-Attribut wird der Inhalt der nächsten Seite geladen und angehängt. Beispiel: div.browseLinksWrap a:eq(-2).</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.previous">
-            <segment state="final">
-                <source>Previous page link selector</source>
-                <target>Selektor des Links "Vorherige Seite"</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.previous">
-            <segment state="final">
-                <source>Define the selector for the "Previous" link in the paginator. Its href attribute is used to load items from the previous page. Ensure only one element matches this selector.</source>
-                <target>Selektor des Links "Zurück" in der Seitennavigation. Über dessen href-Attribut werden die Einträge der vorherigen Seite geladen. Der Selektor darf nur auf ein Element passen.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.loader.html">
-            <segment state="final">
-                <source>Custom loader icon HTML</source>
-                <target>Eigenes HTML für das Lade-Icon</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.loader.html">
-            <segment state="final">
-                <source>Provide custom HTML for the loader icon. Use {src} to reference the loader icon path, either the default one or the one set via "Custom loader icon path".</source>
-                <target>Eigenes HTML für das Lade-Icon. Mit {src} wird der Pfad zum Lade-Icon eingesetzt, entweder der Standardpfad oder der unter "Eigener Pfad zum Lade-Icon" angegebene.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.loader.src">
-            <segment state="final">
-                <source>Custom loader icon path</source>
-                <target>Eigener Pfad zum Lade-Icon</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.loader.src">
-            <segment state="final">
-                <source>Provide a custom path to a loader icon, e.g. "EXT:my_sitepackage/Resources/Public/Icons/spinner.gif". Leave empty to use the default loader icon.</source>
-                <target>Eigener Pfad zu einem Lade-Icon, z. B. "EXT:my_sitepackage/Resources/Public/Icons/spinner.gif". Leer lassen, um das Standard-Icon zu verwenden.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.delay">
-            <segment state="final">
-                <source>Loading delay (ms)</source>
-                <target>Ladeverzögerung (ms)</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.delay">
-            <segment state="final">
-                <source>Set a delay (in milliseconds) before loading more items. A higher value ensures the loader icon is visible.</source>
-                <target>Verzögerung in Millisekunden, bevor weitere Einträge geladen werden. Ein höherer Wert sorgt dafür, dass das Lade-Icon sichtbar ist.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.offset">
-            <segment state="final">
-                <source>Auto-load limit</source>
-                <target>Anzahl automatischer Nachladevorgänge</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.offset">
-            <segment state="final">
-                <source>Define how many times new items should load automatically before displaying a manual "Load more" link. A high value may prevent users from reaching the footer.</source>
-                <target>Wie oft automatisch nachgeladen wird, bevor ein Link "Weitere Einträge laden" erscheint. Ein hoher Wert kann verhindern, dass Besucher den Footer erreichen.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.negativeMargin">
-            <segment state="final">
-                <source>Preload margin (px)</source>
-                <target>Vorlade-Abstand (px)</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.negativeMargin">
-            <segment state="final">
-                <source>Set the margin (in pixels) from the last item's lower border at which the next request starts. A higher value loads new items earlier.</source>
-                <target>Abstand in Pixeln zur Unterkante des letzten Eintrags, ab dem nachgeladen wird. Ein höherer Wert lädt neue Einträge früher.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.extension.spinner">
-            <segment state="final">
-                <source>Enable spinner extension</source>
-                <target>Spinner-Erweiterung aktivieren</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.extension.spinner">
-            <segment state="final">
-                <source>Shows the loader icon while new items are loaded.</source>
-                <target>Zeigt das Lade-Icon, während neue Einträge geladen werden.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.extension.paging">
-            <segment state="final">
-                <source>Enable paging extension</source>
-                <target>Paging-Erweiterung aktivieren</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.extension.paging">
-            <segment state="final">
-                <source>Keeps track of the page the visitor is currently viewing. Required by the history extension.</source>
-                <target>Merkt sich, welche Seite der Besucher gerade ansieht. Wird von der History-Erweiterung benötigt.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.extension.trigger">
-            <segment state="final">
-                <source>Enable trigger extension</source>
-                <target>Trigger-Erweiterung aktivieren</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.extension.trigger">
-            <segment state="final">
-                <source>Shows the "Load more items" and "Load previous items" links. See "Auto-load limit".</source>
-                <target>Zeigt die Links "Weitere Einträge laden" und "Vorherige Einträge laden". Siehe "Anzahl automatischer Nachladevorgänge".</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.extension.history">
-            <segment state="final">
-                <source>Enable history extension</source>
-                <target>History-Erweiterung aktivieren</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.extension.history">
-            <segment state="final">
-                <source>Updates the URL while scrolling, so the browser's back button and shared links lead to the current page. Requires the paging extension.</source>
-                <target>Passt beim Scrollen die URL an, damit der Zurück-Button des Browsers und geteilte Links zur aktuellen Seite führen. Benötigt die Paging-Erweiterung.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.extension.noneLeft">
-            <segment state="final">
-                <source>Enable "none left" extension</source>
-                <target>"None left"-Erweiterung aktivieren</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.extension.noneLeft">
-            <segment state="final">
-                <source>Shows a message below the last item when there are no more pages to load.</source>
-                <target>Zeigt unter dem letzten Eintrag einen Hinweis, wenn es keine weiteren Seiten mehr gibt.</target>
-            </segment>
-        </unit>
-        <unit id="settings.infinitescrolling.noneLeft.html">
-            <segment state="final">
-                <source>HTML of the "none left" message</source>
-                <target>HTML des Hinweises "Keine weiteren Einträge"</target>
-            </segment>
-        </unit>
-        <unit id="settings.description.infinitescrolling.noneLeft.html">
-            <segment state="final">
-                <source>HTML of the message shown by the "none left" extension. Use {text} to insert the translated text.</source>
-                <target>HTML des Hinweises der "None left"-Erweiterung. Mit {text} wird der übersetzte Text eingesetzt.</target>
-            </segment>
-        </unit>
-    </file>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:infinitescrolling/Configuration/Sets/Main/labels.xlf" date="2026-12-04T00:00:00Z" product-name="infinitescrolling">
+		<header/>
+		<body>
+			<trans-unit id="label" resname="label" approved="yes">
+				<source>Infinite Scrolling</source>
+				<target state="final">Infinite Scrolling</target>
+			</trans-unit>
+			<trans-unit id="categories.InfiniteScrolling" resname="categories.InfiniteScrolling" approved="yes">
+				<source>Infinite Scrolling</source>
+				<target state="final">Infinite Scrolling</target>
+			</trans-unit>
+			<trans-unit id="categories.InfiniteScrolling.extensions" resname="categories.InfiniteScrolling.extensions" approved="yes">
+				<source>IAS extensions</source>
+				<target state="final">IAS-Erweiterungen</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.includeJQueryLibrary" resname="settings.infinitescrolling.includeJQueryLibrary" approved="yes">
+				<source>Include jQuery</source>
+				<target state="final">jQuery einbinden</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.includeJQueryLibrary" resname="settings.description.infinitescrolling.includeJQueryLibrary" approved="yes">
+				<source>Enable this option to load the jQuery library if it is not already included.</source>
+				<target state="final">Aktivieren, um die jQuery-Bibliothek zu laden, falls sie noch nicht eingebunden ist.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.scrollContainer" resname="settings.infinitescrolling.scrollContainer" approved="yes">
+				<source>Scroll container selector</source>
+				<target state="final">Selektor des Scroll-Containers</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.scrollContainer" resname="settings.description.infinitescrolling.scrollContainer" approved="yes">
+				<source>Specify the element that holds the scrollbar, either "window" or a CSS selector. Example: div.scroll-area.</source>
+				<target state="final">Element, das die Scrollleiste enthält: entweder "window" oder ein CSS-Selektor. Beispiel: div.scroll-area.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.container" resname="settings.infinitescrolling.container" approved="yes">
+				<source>Item container selector</source>
+				<target state="final">Selektor des Listen-Containers</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.container" resname="settings.description.infinitescrolling.container" approved="yes">
+				<source>Define the selector for the container holding all paginated items, such as news or events. Example: div.news-list-container.</source>
+				<target state="final">Selektor des Containers, der alle seitenweise ausgegebenen Einträge enthält, z. B. News oder Termine. Beispiel: div.news-list-container.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.item" resname="settings.infinitescrolling.item" approved="yes">
+				<source>Item selector</source>
+				<target state="final">Selektor eines Eintrags</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.item" resname="settings.description.infinitescrolling.item" approved="yes">
+				<source>Specify the selector for a single item within the list container. Example: div.news-list-item.</source>
+				<target state="final">Selektor eines einzelnen Eintrags innerhalb des Listen-Containers. Beispiel: div.news-list-item.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.pagination" resname="settings.infinitescrolling.pagination" approved="yes">
+				<source>Paginator selector</source>
+				<target state="final">Selektor der Seitennavigation</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.pagination" resname="settings.description.infinitescrolling.pagination" approved="yes">
+				<source>Define the selector for the pagination element. This element will be hidden in the frontend. Example: div.news-list-browse.</source>
+				<target state="final">Selektor der Seitennavigation. Dieses Element wird im Frontend ausgeblendet. Beispiel: div.news-list-browse.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.next" resname="settings.infinitescrolling.next" approved="yes">
+				<source>Next page link selector</source>
+				<target state="final">Selektor des Links "Nächste Seite"</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.next" resname="settings.description.infinitescrolling.next" approved="yes">
+				<source>Specify the selector for the "Next" link within the paginator. Its href attribute is used to load and append the content of the next page. Example: div.browseLinksWrap a:eq(-2).</source>
+				<target state="final">Selektor des Links "Weiter" in der Seitennavigation. Über dessen href-Attribut wird der Inhalt der nächsten Seite geladen und angehängt. Beispiel: div.browseLinksWrap a:eq(-2).</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.previous" resname="settings.infinitescrolling.previous" approved="yes">
+				<source>Previous page link selector</source>
+				<target state="final">Selektor des Links "Vorherige Seite"</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.previous" resname="settings.description.infinitescrolling.previous" approved="yes">
+				<source>Define the selector for the "Previous" link in the paginator. Its href attribute is used to load items from the previous page. Ensure only one element matches this selector.</source>
+				<target state="final">Selektor des Links "Zurück" in der Seitennavigation. Über dessen href-Attribut werden die Einträge der vorherigen Seite geladen. Der Selektor darf nur auf ein Element passen.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.loader.html" resname="settings.infinitescrolling.loader.html" approved="yes">
+				<source>Custom loader icon HTML</source>
+				<target state="final">Eigenes HTML für das Lade-Icon</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.loader.html" resname="settings.description.infinitescrolling.loader.html" approved="yes">
+				<source>Provide custom HTML for the loader icon. Use {src} to reference the loader icon path, either the default one or the one set via "Custom loader icon path".</source>
+				<target state="final">Eigenes HTML für das Lade-Icon. Mit {src} wird der Pfad zum Lade-Icon eingesetzt, entweder der Standardpfad oder der unter "Eigener Pfad zum Lade-Icon" angegebene.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.loader.src" resname="settings.infinitescrolling.loader.src" approved="yes">
+				<source>Custom loader icon path</source>
+				<target state="final">Eigener Pfad zum Lade-Icon</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.loader.src" resname="settings.description.infinitescrolling.loader.src" approved="yes">
+				<source>Provide a custom path to a loader icon, e.g. "EXT:my_sitepackage/Resources/Public/Icons/spinner.gif". Leave empty to use the default loader icon.</source>
+				<target state="final">Eigener Pfad zu einem Lade-Icon, z. B. "EXT:my_sitepackage/Resources/Public/Icons/spinner.gif". Leer lassen, um das Standard-Icon zu verwenden.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.delay" resname="settings.infinitescrolling.delay" approved="yes">
+				<source>Loading delay (ms)</source>
+				<target state="final">Ladeverzögerung (ms)</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.delay" resname="settings.description.infinitescrolling.delay" approved="yes">
+				<source>Set a delay (in milliseconds) before loading more items. A higher value ensures the loader icon is visible.</source>
+				<target state="final">Verzögerung in Millisekunden, bevor weitere Einträge geladen werden. Ein höherer Wert sorgt dafür, dass das Lade-Icon sichtbar ist.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.offset" resname="settings.infinitescrolling.offset" approved="yes">
+				<source>Auto-load limit</source>
+				<target state="final">Anzahl automatischer Nachladevorgänge</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.offset" resname="settings.description.infinitescrolling.offset" approved="yes">
+				<source>Define how many times new items should load automatically before displaying a manual "Load more" link. A high value may prevent users from reaching the footer.</source>
+				<target state="final">Wie oft automatisch nachgeladen wird, bevor ein Link "Weitere Einträge laden" erscheint. Ein hoher Wert kann verhindern, dass Besucher den Footer erreichen.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.negativeMargin" resname="settings.infinitescrolling.negativeMargin" approved="yes">
+				<source>Preload margin (px)</source>
+				<target state="final">Vorlade-Abstand (px)</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.negativeMargin" resname="settings.description.infinitescrolling.negativeMargin" approved="yes">
+				<source>Set the margin (in pixels) from the last item's lower border at which the next request starts. A higher value loads new items earlier.</source>
+				<target state="final">Abstand in Pixeln zur Unterkante des letzten Eintrags, ab dem nachgeladen wird. Ein höherer Wert lädt neue Einträge früher.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.extension.spinner" resname="settings.infinitescrolling.extension.spinner" approved="yes">
+				<source>Enable spinner extension</source>
+				<target state="final">Spinner-Erweiterung aktivieren</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.extension.spinner" resname="settings.description.infinitescrolling.extension.spinner" approved="yes">
+				<source>Shows the loader icon while new items are loaded.</source>
+				<target state="final">Zeigt das Lade-Icon, während neue Einträge geladen werden.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.extension.paging" resname="settings.infinitescrolling.extension.paging" approved="yes">
+				<source>Enable paging extension</source>
+				<target state="final">Paging-Erweiterung aktivieren</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.extension.paging" resname="settings.description.infinitescrolling.extension.paging" approved="yes">
+				<source>Keeps track of the page the visitor is currently viewing. Required by the history extension.</source>
+				<target state="final">Merkt sich, welche Seite der Besucher gerade ansieht. Wird von der History-Erweiterung benötigt.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.extension.trigger" resname="settings.infinitescrolling.extension.trigger" approved="yes">
+				<source>Enable trigger extension</source>
+				<target state="final">Trigger-Erweiterung aktivieren</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.extension.trigger" resname="settings.description.infinitescrolling.extension.trigger" approved="yes">
+				<source>Shows the "Load more items" and "Load previous items" links. See "Auto-load limit".</source>
+				<target state="final">Zeigt die Links "Weitere Einträge laden" und "Vorherige Einträge laden". Siehe "Anzahl automatischer Nachladevorgänge".</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.extension.history" resname="settings.infinitescrolling.extension.history" approved="yes">
+				<source>Enable history extension</source>
+				<target state="final">History-Erweiterung aktivieren</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.extension.history" resname="settings.description.infinitescrolling.extension.history" approved="yes">
+				<source>Updates the URL while scrolling, so the browser's back button and shared links lead to the current page. Requires the paging extension.</source>
+				<target state="final">Passt beim Scrollen die URL an, damit der Zurück-Button des Browsers und geteilte Links zur aktuellen Seite führen. Benötigt die Paging-Erweiterung.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.extension.noneLeft" resname="settings.infinitescrolling.extension.noneLeft" approved="yes">
+				<source>Enable "none left" extension</source>
+				<target state="final">"None left"-Erweiterung aktivieren</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.extension.noneLeft" resname="settings.description.infinitescrolling.extension.noneLeft" approved="yes">
+				<source>Shows a message below the last item when there are no more pages to load.</source>
+				<target state="final">Zeigt unter dem letzten Eintrag einen Hinweis, wenn es keine weiteren Seiten mehr gibt.</target>
+			</trans-unit>
+			<trans-unit id="settings.infinitescrolling.noneLeft.html" resname="settings.infinitescrolling.noneLeft.html" approved="yes">
+				<source>HTML of the "none left" message</source>
+				<target state="final">HTML des Hinweises "Keine weiteren Einträge"</target>
+			</trans-unit>
+			<trans-unit id="settings.description.infinitescrolling.noneLeft.html" resname="settings.description.infinitescrolling.noneLeft.html" approved="yes">
+				<source>HTML of the message shown by the "none left" extension. Use {text} to insert the translated text.</source>
+				<target state="final">HTML des Hinweises der "None left"-Erweiterung. Mit {text} wird der übersetzte Text eingesetzt.</target>
+			</trans-unit>
+		</body>
+	</file>
 </xliff>
