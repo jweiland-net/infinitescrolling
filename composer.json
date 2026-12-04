@@ -29,8 +29,10 @@
 	},
 	"require-dev": {
 		"ergebnis/composer-normalize": "^2.44",
+		"phpstan/phpstan": "^2.1",
 		"roave/security-advisories": "dev-latest",
-		"typo3/coding-standards": "^0.8"
+		"typo3/coding-standards": "^0.8",
+		"typo3/testing-framework": "^9.5"
 	},
 	"replace": {
 		"typo3-ter/infinitescrolling": "self.version"
@@ -38,6 +40,11 @@
 	"autoload": {
 		"psr-4": {
 			"JWeiland\\Infinitescrolling\\": "Classes/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"JWeiland\\Infinitescrolling\\Tests\\": "Tests/"
 		}
 	},
 	"config": {

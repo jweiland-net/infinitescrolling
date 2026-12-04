@@ -11,54 +11,41 @@ declare(strict_types=1);
 
 namespace JWeiland\Infinitescrolling\EventListener;
 
+use JWeiland\Infinitescrolling\Configuration\FrontendConfiguration;
+use JWeiland\Infinitescrolling\Configuration\InfiniteScrollingSettings;
+use JWeiland\Infinitescrolling\Event\ModifyIasExtensionsEvent;
+use JWeiland\Infinitescrolling\Ias\IasExtensionCollection;
+use JWeiland\Infinitescrolling\Ias\IasExtensionCollectionFactory;
+use JWeiland\Infinitescrolling\Site\SiteSetDetector;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Http\ApplicationType;
-use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Page\Event\BeforeJavaScriptsRenderingEvent;
 use TYPO3\CMS\Core\Site\Entity\Site;
-use TYPO3\CMS\Core\Site\Set\SetRegistry;
-use TYPO3\CMS\Core\SystemResource\Exception\SystemResourceException;
-use TYPO3\CMS\Core\SystemResource\Publishing\SystemResourcePublisherInterface;
-use TYPO3\CMS\Core\SystemResource\SystemResourceFactory;
+use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 
 #[AsEventListener(
     identifier: 'jweiland-infinitescrolling/add-frontend-javascript',
 )]
 final readonly class AddFrontendJavaScriptListener
 {
-    private const SET_NAME = 'jweiland/infinite-scrolling';
-
     private const JAVASCRIPT_PATH = 'EXT:infinitescrolling/Resources/Public/JavaScript/';
 
     /**
-     * Infinite AJAX Scroll core, always required
+     * Infinite AJAX Scroll core, always required before any IAS extension
      */
-    private const IAS_FILES = [
+    private const IAS_CORE_FILES = [
         'infinitescrolling-callback' => 'Ias/callback.js',
         'infinitescrolling-ias' => 'Ias/jquery-ias.js',
     ];
 
-    /**
-     * IAS extensions, each enabled by the site setting "infinitescrolling.extension.<name>"
-     */
-    private const IAS_EXTENSION_FILES = [
-        'spinner' => 'Ias/Extension/Spinner.js',
-        'paging' => 'Ias/Extension/Paging.js',
-        'trigger' => 'Ias/Extension/Trigger.js',
-        'history' => 'Ias/Extension/History.js',
-        'noneLeft' => 'Ias/Extension/NoneLeft.js',
-    ];
-
-    private const LANGUAGE_FILE = 'LLL:EXT:infinitescrolling/Resources/Private/Language/locallang.xlf:';
-
     public function __construct(
         private AssetCollector $assetCollector,
-        private LanguageServiceFactory $languageServiceFactory,
-        private SetRegistry $setRegistry,
-        private SystemResourceFactory $systemResourceFactory,
-        private SystemResourcePublisherInterface $systemResourcePublisher,
+        private EventDispatcherInterface $eventDispatcher,
+        private IasExtensionCollectionFactory $iasExtensionCollectionFactory,
+        private SiteSetDetector $siteSetDetector,
     ) {}
 
     public function __invoke(BeforeJavaScriptsRenderingEvent $event): void
@@ -69,98 +56,70 @@ final readonly class AddFrontendJavaScriptListener
             return;
         }
 
+        // BeforeJavaScriptsRenderingEvent does not provide the request
         $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
         if (!$request instanceof ServerRequestInterface || !ApplicationType::fromRequest($request)->isFrontend()) {
             return;
         }
 
         $site = $request->getAttribute('site');
-        if (!$site instanceof Site || !$this->isSetActive($site)) {
+        if (!$site instanceof Site || !$this->siteSetDetector->isActive($site)) {
             return;
         }
 
-        // Site settings include the defaults of settings.definitions.yaml
-        $settings = $site->getSettings();
+        $settings = new InfiniteScrollingSettings($site->getSettings());
+        $extensions = $this->createExtensions($settings, $site, $request);
 
-        if ($settings->get('infinitescrolling.includeJQueryLibrary') === true) {
-            $this->assetCollector->addJavaScript('infinitescrolling-jquery', self::JAVASCRIPT_PATH . 'jquery-3.7.1.min.js');
-        }
-
-        foreach (self::IAS_FILES as $identifier => $file) {
-            $this->assetCollector->addJavaScript($identifier, self::JAVASCRIPT_PATH . $file);
-        }
-
-        $enabledExtensions = [];
-        foreach (self::IAS_EXTENSION_FILES as $extension => $file) {
-            $enabledExtensions[$extension] = $settings->get('infinitescrolling.extension.' . $extension) === true;
-            if ($enabledExtensions[$extension]) {
-                $identifier = 'infinitescrolling-' . strtolower($extension);
-                $this->assetCollector->addJavaScript($identifier, self::JAVASCRIPT_PATH . $file);
-            }
-        }
-
-        $this->assetCollector->addJavaScript('infinitescrolling-init', self::JAVASCRIPT_PATH . 'infinitescrolling.js');
-
-        $languageService = $this->languageServiceFactory->createFromSiteLanguage($request->getAttribute('language'));
-
-        $config = [
-            'container' => (string)$settings->get('infinitescrolling.container', ''),
-            'scrollContainer' => (string)$settings->get('infinitescrolling.scrollContainer', 'window'),
-            'item' => (string)$settings->get('infinitescrolling.item', ''),
-            'pagination' => (string)$settings->get('infinitescrolling.pagination', ''),
-            'next' => (string)$settings->get('infinitescrolling.next', ''),
-            'previous' => (string)$settings->get('infinitescrolling.previous', ''),
-            'delay' => (int)$settings->get('infinitescrolling.delay', 0),
-            'negativeMargin' => (int)$settings->get('infinitescrolling.negativeMargin', 0),
-            'offset' => (int)$settings->get('infinitescrolling.offset', 0),
-            'extensions' => $enabledExtensions,
-            'loaderHtml' => (string)$settings->get('infinitescrolling.loader.html', ''),
-            'loaderSrc' => $this->resolveLoaderSrc((string)$settings->get('infinitescrolling.loader.src', ''), $request),
-            'noneLeftHtml' => (string)$settings->get('infinitescrolling.noneLeft.html', ''),
-            'loadMoreText' => $languageService->sL(self::LANGUAGE_FILE . 'loadMoreItems'),
-            'loadPrevText' => $languageService->sL(self::LANGUAGE_FILE . 'loadPrevItems'),
-            'noneLeftText' => $languageService->sL(self::LANGUAGE_FILE . 'noneLeftItems'),
-        ];
-
+        $this->addJavaScriptFiles($settings, $extensions);
         $this->assetCollector->addInlineJavaScript(
             'infinitescrolling-config',
-            'window.InfiniteScrollingConfig = ' . json_encode($config, JSON_THROW_ON_ERROR) . ';',
+            'window.InfiniteScrollingConfig = '
+                . json_encode(new FrontendConfiguration($settings, $extensions), JSON_THROW_ON_ERROR) . ';',
             [],
             ['csp' => true],
         );
     }
 
-    /**
-     * Checks whether the site set of this extension is assigned to the site,
-     * either directly or as a dependency of another set (e.g. a site package set).
-     */
-    private function isSetActive(Site $site): bool
-    {
-        $sets = $site->getSets();
-        if ($sets === []) {
-            return false;
+    private function createExtensions(
+        InfiniteScrollingSettings $settings,
+        Site $site,
+        ServerRequestInterface $request,
+    ): IasExtensionCollection {
+        $siteLanguage = $request->getAttribute('language');
+        if (!$siteLanguage instanceof SiteLanguage) {
+            $siteLanguage = $site->getDefaultLanguage();
         }
 
-        foreach ($this->setRegistry->getSets(...$sets) as $setDefinition) {
-            if ($setDefinition->name === self::SET_NAME) {
-                return true;
-            }
-        }
+        $event = new ModifyIasExtensionsEvent(
+            $this->iasExtensionCollectionFactory->create($settings, $siteLanguage, $request),
+            $site,
+            $request,
+        );
+        $this->eventDispatcher->dispatch($event);
 
-        return false;
+        return $event->getExtensions();
     }
 
-    private function resolveLoaderSrc(string $loaderSrc, ServerRequestInterface $request): string
+    /**
+     * Includes the JavaScript files in this order: jQuery (optional), IAS core, IAS extensions, initialization
+     */
+    private function addJavaScriptFiles(InfiniteScrollingSettings $settings, IasExtensionCollection $extensions): void
     {
-        if ($loaderSrc === '') {
-            return '';
+        if ($settings->getBool('includeJQueryLibrary')) {
+            $this->assetCollector->addJavaScript('infinitescrolling-jquery', self::JAVASCRIPT_PATH . 'jquery-3.7.1.min.js');
         }
 
-        try {
-            $publicResource = $this->systemResourceFactory->createPublicResource($loaderSrc);
-            return (string)$this->systemResourcePublisher->generateUri($publicResource, $request);
-        } catch (SystemResourceException) {
-            return '';
+        foreach (self::IAS_CORE_FILES as $identifier => $file) {
+            $this->assetCollector->addJavaScript($identifier, self::JAVASCRIPT_PATH . $file);
         }
+
+        foreach ($extensions as $extension) {
+            $this->assetCollector->addJavaScript(
+                'infinitescrolling-extension-' . $extension->identifier,
+                $extension->javaScriptFile,
+            );
+        }
+
+        $this->assetCollector->addJavaScript('infinitescrolling-init', self::JAVASCRIPT_PATH . 'infinitescrolling.js');
     }
 }
