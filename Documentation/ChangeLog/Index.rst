@@ -17,6 +17,9 @@ Version 5.1.0
     defined in PHP
 *   TASK: Split the event listener into dedicated, unit tested services
 *   TASK: Add unit tests and PHPStan level 9 to CI
+*   BUGFIX: Declare support for PHP 8.2 up to PHP 8.5 in composer.json and
+    ext_emconf.php
+*   TASK: Lint PHP files with overtrue/phplint instead of plain ``php -l``
 *   BUGFIX: Use the defaults of the Site Settings definitions in the
     frontend
 *   BUGFIX: Remove Content Security Policy mutation already defined by core

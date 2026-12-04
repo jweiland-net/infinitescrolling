@@ -1,0 +1,9 @@
+path:
+  - ./
+jobs: 10
+file-extensions:
+  - php
+exclude:
+  - .Build
+  - Build/rector/.Build
+warning: true
